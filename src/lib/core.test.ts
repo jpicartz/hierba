@@ -32,6 +32,13 @@ describe('protocol', () => {
     expect(stepsForBlock(2, {}, false).map((s) => s.id)).toEqual(['ankle', 'toes', 'elevate'])
     expect(stepsForBlock(2, {}, true).map((s) => s.id)).toEqual(['ankle'])
   })
+  it('hamstring needs its own yes, and squeezes match the ankle pumps', () => {
+    expect(stepsForBlock(2, { squeezes: 'x' }, false).some((s) => s.id === 'hamstring')).toBe(false)
+    const on = stepsForBlock(2, { squeezes: 'x', hamstring: 'x' }, false)
+    const reps = (id: string) => on.find((s) => s.id === id)?.reps
+    expect([reps('quad'), reps('hamstring')]).toEqual([reps('ankle'), reps('ankle')])
+    expect(stepsForBlock(2, { squeezes: 'x', hamstring: 'x' }, true).some((s) => s.id === 'hamstring')).toBe(false)
+  })
   it('does the foot check three times a day', () => {
     const withFoot = [1, 2, 3, 4, 5].filter((b) => stepsForBlock(b, {}, false).some((s) => s.id === 'foot'))
     expect(withFoot).toEqual([1, 3, 5])

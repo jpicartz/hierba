@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { Go } from '../App'
 import { Icon } from '../components/Icon'
-import { CLEARANCE_IDS } from '../lib/clearances'
 import { useLang, useT } from '../lib/i18n'
 import { saveWeek, useStore } from '../lib/store'
 import { allowedMeasures, lastSunday, weekOf } from '../lib/week'
@@ -131,7 +130,7 @@ export function Sunday({ go, onBack }: { go: Go; onBack: () => void }) {
         {field('waist', x.waist)}
         {shown.weight && field('weight', x.weight)}
       </div>
-      {CLEARANCE_IDS.some((id) => id !== 'squeezes' && !s.settings.clearances[id]) && <p className="muted small">{x.locked}</p>}
+      {(['slr', 'brace', 'bend', 'weight'] as const).some((id) => !s.settings.clearances[id]) && <p className="muted small">{x.locked}</p>}
       <div className="field">
         <label className="field-head" htmlFor="week-line"><span>{x.line}</span></label>
         <textarea id="week-line" className="journal" rows={2} value={line} onChange={(e) => setLine(e.target.value)} />

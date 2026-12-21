@@ -42,14 +42,23 @@ export const LOCKED_STEPS: Step[] = [
     seconds: 1.5,
   },
   {
+    // The surgeon set no strict count ("throughout the day"), so quad and hamstring match the ankle pumps.
     id: 'quad',
-    kind: 'holds',
+    kind: 'reps',
     name: { en: 'Quad squeezes', es: 'Contracción de cuádriceps' },
-    cue: { en: 'Tighten the front of your thigh, press the knee down into the brace.', es: 'Aprieta el frente del muslo, empuja la rodilla hacia abajo.' },
-    reps: 10,
-    seconds: 5,
-    restSeconds: 3,
+    cue: { en: 'Tighten the front of your thigh on each number, then let go. Brace on, leg straight.', es: 'Aprieta el frente del muslo en cada número y suelta. Con el brace, pierna recta.' },
+    reps: 30,
+    seconds: 4,
     needsClearance: 'squeezes',
+  },
+  {
+    id: 'hamstring',
+    kind: 'reps',
+    name: { en: 'Hamstring squeezes', es: 'Contracción de isquiotibiales' },
+    cue: { en: 'Tighten the back of your thigh on each number, then let go. Brace on, leg straight, no bending.', es: 'Aprieta la parte de atrás del muslo en cada número y suelta. Con el brace, pierna recta, sin doblar.' },
+    reps: 30,
+    seconds: 4,
+    needsClearance: 'hamstring',
   },
   {
     id: 'glute',
